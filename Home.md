@@ -1,5 +1,5 @@
-**Welcome to the Log4g Documentation.**
+# **Welcome to the Log4g Documentation.**
 
-# Overview
+## Overview
 1. Internal Coding Convention
 
