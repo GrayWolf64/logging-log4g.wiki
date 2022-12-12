@@ -1,5 +1,5 @@
-# **Welcome to the Log4g Documentation.**
+# **Log4g Documentation**
 
-## Overview
-1. Internal Coding Convention
+## Table of Contents
+1. [Internal Coding Convention](https://github.com/GrayWolf64/Log4g/wiki/Internal-Coding-Convention)
 
