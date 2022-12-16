@@ -1,5 +1,5 @@
-* ## Use Upper Camel Case(Pascal) to name local or global function names.
-> ### Use lower cases to name parameters of functions, and use lower cases for variables when declaring functions. When using functions, upper cased function variables or parameters can be used. See the example below.
+* ## Use Upper Camel Case (Pascal) to name local or global function names.
+> Use lower cases to name parameters of functions, and use lower cases for variables when declaring functions. When using functions, upper cased function variables or parameters can be used. See the example below.
 ```lua
 local function GetProductName(prod)
       local prodnum = prod:getNum()
