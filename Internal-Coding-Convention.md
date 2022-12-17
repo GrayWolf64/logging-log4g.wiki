@@ -18,13 +18,15 @@ print(GetProductName(Product))
 * ## Use LDoc to generate documents.
 > [LDoc](https://github.com/lunarmodules/LDoc)
 ```lua
---- This summary ends with a period.
--- Some description, can be over several lines.
--- @param a First parameter
--- @param b Second parameter
--- @return string value
--- @see AnotherFunction
-function ExampleFunc(a, b)
-   return a, b
+--- This summary will talk about packing a Product.
+-- Some description, can be over several lines, which is about the Product.
+-- @param prod The first parameter
+-- @return tab finalprod
+function PackProduct(prod)
+   local finalprod = prod:pack()
+   return finalprod
 end
 ```
+Summary and description lines start with a upper Case and end with a dot.
+"-- @param" line's description starts with a upper Case and ends with a dot.
+"-- @return" will always be lower-cased.
