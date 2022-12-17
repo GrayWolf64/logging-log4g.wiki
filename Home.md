@@ -1,4 +1,5 @@
 # **Log4g Documentation**
+## Welcome to Log4g Documentation page.
 ![Log4g-logo](https://github.com/GrayWolf64/Log4g/blob/main/Log4g-logo.png "Log4g Logo")
 
 ## Table of Contents
