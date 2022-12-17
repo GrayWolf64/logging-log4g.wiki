@@ -27,6 +27,6 @@ function PackProduct(prod)
    return finalprod
 end
 ```
-Summary and description lines start with a upper Case and end with a dot.
-"-- @param" line's description starts with a upper Case and ends with a dot.
-"-- @return" will always be lower-cased.
+1. Summary and description lines start with a upper Case and end with a dot.
+2. "-- @param" line's description starts with a upper Case and ends with a dot.
+3. "-- @return" will always be lower-cased.
