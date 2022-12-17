@@ -9,3 +9,6 @@ end
 local Product = LocalPlayer()
 print(GetProductName(Product))
 ```
+
+* ## Use Prettier for code formating (to remove trailing whitespaces and so on).
+> [Prettier VSCode Marketplace](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
