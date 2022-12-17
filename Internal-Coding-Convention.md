@@ -25,5 +25,6 @@ print(GetProductName(Product))
 -- @return String value
 -- @see AnotherFunction
 function ExampleFunc(a, b)
+   return a, b
 end
 ```
