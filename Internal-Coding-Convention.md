@@ -22,7 +22,7 @@ print(GetProductName(Product))
 -- Some description, can be over several lines.
 -- @param a First parameter
 -- @param b Second parameter
--- @return String value
+-- @return string value
 -- @see AnotherFunction
 function ExampleFunc(a, b)
    return a, b
