@@ -14,3 +14,16 @@ print(GetProductName(Product))
 
 * ## Use Prettier for code formating (to remove trailing whitespaces and so on).
 > [Prettier VSCode Marketplace](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+
+* ## Use LDoc to generate documents.
+> [LDoc](https://github.com/lunarmodules/LDoc)
+```lua
+--- This summary ends with a period.
+-- Some description, can be over several lines.
+-- @param a First parameter
+-- @param b Second parameter
+-- @return String value
+-- @see AnotherFunction
+function ExampleFunc(a, b)
+end
+```
