@@ -29,3 +29,7 @@ function PackProduct(prod)
    return finalprod
 end
 ```
+
+* ## Optimize performance when necessary.
+> Follow [Lua Performance Tips](https://www.lua.org/gems/sample.pdf)
+Profilers can also be used.
