@@ -1,6 +1,7 @@
 Here is a list of all the coding conventions, which may be changed at anytime.
 Useful Links: 
 1. [LDoc](https://github.com/lunarmodules/LDoc)
+2. [LDoc Doc](https://github.com/lunarmodules/LDoc/blob/master/doc/doc.md)
 
 * ## Use Upper Camel Case (Pascal) to name local or global function names.
 > Use lower cases to name parameters of functions, and use lower cases for variables when declaring functions. When using functions, upper cased function variables or parameters can be used. See the example below.
