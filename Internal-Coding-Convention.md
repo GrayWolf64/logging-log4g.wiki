@@ -31,5 +31,4 @@ end
 ```
 
 * ## Optimize performance when necessary.
-> Follow [Lua Performance Tips](https://www.lua.org/gems/sample.pdf)
-Profilers can also be used.
+> Follow [Lua Performance Tips](https://www.lua.org/gems/sample.pdf), Profilers can also be used.
