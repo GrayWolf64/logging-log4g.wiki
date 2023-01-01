@@ -16,8 +16,8 @@
 > [Prettier VSCode Marketplace](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
 
 * ## Use LDoc to generate documents.
-> 1. Summary and description lines start with a upper Case and end with a dot.
-> 2. "-- @param" line's description starts with a upper Case and end without a dot.
+> 1. Summary and description lines start with a upper case and end with a dot.
+> 2. "-- @param" line's description starts with a upper case and end without a dot.
 > 3. "-- @return" line will always be lower-cased.
 > ```lua
 > --- This summary will talk about packing a Product.
