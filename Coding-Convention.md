@@ -31,8 +31,7 @@
 >    return finalprod
 > end
 > ```
->> 1. [LDoc](https://github.com/lunarmodules/LDoc)
->> 2. [LDoc Docs](https://github.com/lunarmodules/LDoc/blob/master/doc/doc.md)
+> [LDoc Docs](https://github.com/lunarmodules/LDoc/blob/master/doc/doc.md)
 
 * ## Optimize performance when necessary.
 > Follow [Lua Performance Tips](https://www.lua.org/gems/sample.pdf), and profilers can also be used.
