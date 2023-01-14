@@ -1,4 +1,4 @@
-### Here is a list of all the coding conventions, which may be changed at anytime.
+# Here is a list of all the coding conventions, which may be changed at anytime.
 
 * ## Script file names start with an upper case, folder names start with a lower case.
 
