@@ -35,11 +35,3 @@
 
 * ## Optimize performance when necessary.
 > Follow [Lua Performance Tips](https://www.lua.org/gems/sample.pdf), and profilers can also be used.
-
-* ## Comment in this way:
-> ```lua
-> function MakeProduct(prod) ------ This function will make products,
->    return prod:make() ----------- and it will return the resulted product.
-> end
-> ```
-> The number of "-" isn't limited.
