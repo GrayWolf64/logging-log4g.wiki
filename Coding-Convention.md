@@ -39,3 +39,5 @@
 
 * ## Optimize performance when necessary.
 > Follow [Lua Performance Tips](https://www.lua.org/gems/sample.pdf), and profilers can also be used.
+
+* ## A table to store instances should be named "_xxx", a table to store consts should be named "___xxx" (3 underlines).
