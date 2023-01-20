@@ -14,8 +14,7 @@
 > print(GetProductName(Product))
 > ```
 
-* ## Use Prettier (to remove trailing whitespaces and so on) or by hand to format code.
-> [Prettier VSCode Marketplace](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+* ## Use VSCode built-in formatter (to remove trailing whitespaces and so on) or by hand to format code.
 
 * ## Use [LDoc](https://github.com/lunarmodules/LDoc) to generate documents (may use Doxygen later).
 > 1. Summary and description lines start with an upper case and end with a dot.
