@@ -37,4 +37,4 @@
 * ## Optimize performance when necessary.
 > Follow [Lua Performance Tips](https://www.lua.org/gems/sample.pdf), and profilers can also be used.
 
-* ## Net message strings begin like this: "Log4g_Xxx", hook names: "LOG4GXxxXxxxxx".
+* ## Net message strings or hooks begin like this: "Log4g_Xxx".
