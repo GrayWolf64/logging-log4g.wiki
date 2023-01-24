@@ -1,5 +1,3 @@
-# Here is a list of all the coding conventions, which may be changed at anytime.
-
 * ## Script file names start with an upper case, folder names start with a lower case.
 
 * ## Use Upper Camel Case (Pascal) to name local or global function names.
@@ -38,3 +36,5 @@
 
 * ## Optimize performance when necessary.
 > Follow [Lua Performance Tips](https://www.lua.org/gems/sample.pdf), and profilers can also be used.
+
+* ## Net message strings begin like this: "Log4g_Xxx", hook names: "LOG4GXxxXxxxxx".
