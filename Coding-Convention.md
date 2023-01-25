@@ -12,7 +12,7 @@ local Product = LocalPlayer()
 print(GetProductName(Product))
 ```
 
-* ## Use VSCode built-in formatter (to remove trailing whitespaces and so on) or by hand to format code.
+* ## Use VSCode built-in formatter (to remove trailing whitespaces and so on) to format code.
 
 * ## Use [LDoc](https://github.com/lunarmodules/LDoc) to generate documents.
 1. Summary and description lines start with an upper case and end with a dot.
