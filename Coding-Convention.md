@@ -1,4 +1,5 @@
 * ## Script file names start with an upper case, folder names start with a lower case.
+For example, myfolder/special/ActualFile.lua is valid though the `include("myfolder/special/ActualFile.lua")` seems to treat it as `myfolder/special/actualfile.lua`.
 
 * ## Use Upper Camel Case (Pascal) to name local or global function names.
 Use lower cases to name parameters of functions, and use lower cases for variables when declaring functions. When using functions, upper cased function variables or parameters can be used. See the example below.
