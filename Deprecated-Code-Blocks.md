@@ -1,4 +1,5 @@
-* # LoggerConfig Wizard (ClientGUI.lua)
+* # LoggerConfig Wizard
+`ClientGUI.lua`
 ```lua
     SubMenuB:AddOption("LoggerConfig Wizard", function()
         local Window = CreateDFrame(400, 300, "New LoggerConfig", "icon16/application_view_list.png", Frame)
@@ -65,4 +66,25 @@
             Window:Close()
         end
     end):SetIcon("icon16/cog_add.png")
+```
+`ClientGUIConfigurator.lua`
+```lua
+SendTableAfterRcvNetMsg("Log4g_CLReq_Level_Names", "Log4g_CLRcv_Level_Names", table.Add(table.GetKeys(GetStandardLevel()), table.GetKeys(GetCustomLevel())))
+SendTableAfterRcvNetMsg("Log4g_CLReq_Appender_Names", "Log4g_CLRcv_Appender_Names", table.GetKeys(Log4g.Core.Appender))
+SendTableAfterRcvNetMsg("Log4g_CLReq_Layout_Names", "Log4g_CLRcv_Layout_Names", table.GetKeys(Log4g.Core.Layout))
+
+net.Receive("Log4g_CLReq_Hooks", function(len, ply)
+    net.Start("Log4g_CLRcv_Hooks")
+    WriteDataSimple(util.TableToJSON(hook.GetTable()), 16)
+    net.Send(ply)
+end)
+
+net.Receive("Log4g_CLUpload_LoggerConfig", function(len, ply)
+    if not IdentChk(ply) then return end
+    local ConfigContent = net.ReadTable()
+    local ContextName, ConfigName = ConfigContent.loggercontext, ConfigContent.name
+    RegisterLoggerContext(ContextName)
+    RegisterLoggerConfig(ConfigContent)
+    AddLoggerContextLookupItem(ContextName, ConfigName)
+end)
 ```
