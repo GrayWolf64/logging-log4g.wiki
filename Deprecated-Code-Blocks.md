@@ -116,6 +116,9 @@ function LoggerConfig:BuildDefault()
     hook.Run("Log4g_PostLoggerConfigBuild")
 end
 
+local GetAllLoggers = Log4g.Core.Logger.GetAll
+local StartedLoggerConfigSaveFile = "log4g/server/saverestore_loggerconfig_started.json"
+
 --- Save all the built LoggerConfigs' names and associated LoggerContexts' names into a JSON file.
 -- @lfunction SaveBuiltLoggerConfig
 local function SaveBuiltLoggerConfig()
