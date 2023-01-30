@@ -91,6 +91,8 @@ end)
 
 * # LoggerConfig BuildDefault
 ```lua
+local STARTING, STARTED = Log4g.Core.LifeCycle.State.STARTING, Log4g.Core.LifeCycle.State.STARTED
+
 --- Start the default building procedure for the LoggerConfig.
 -- It will first set the LoggerConfig's LifeCycle to STARTING.
 -- Then a Logger based on the LoggerConfig will be registered.
