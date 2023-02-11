@@ -183,3 +183,10 @@ Log4g.Util.DeleteFolderRecursive = function(folder, path)
 	file.Delete(folder)
 end
 ```
+
+* # LoggerConfig Based on Game events
+## In `LoggerConfig:Initialize()`
+``` lua
+	self.eventname = tbl.eventname
+	self.uid = tbl.uid
+```
