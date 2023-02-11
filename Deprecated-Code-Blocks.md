@@ -185,8 +185,44 @@ end
 ```
 
 * # LoggerConfig Based on Game events
-## In `LoggerConfig:Initialize()`
+In `LoggerConfig:Initialize()`
 ``` lua
 	self.eventname = tbl.eventname
 	self.uid = tbl.uid
+```
+
+* # LoggerConfig JSON Wizard
+```lua
+	SubMenuB:AddOption("LoggerConfig JSON Wizard", function()
+		local Window = CreateDFrame(400, 300, "New LoggerConfig", "icon16/application_lightning.png", Frame)
+		local Entry = vgui.Create("DTextEntry", Window)
+		Entry:SetMultiline(true)
+		Entry:Dock(FILL)
+		local ButtonA = CreateDButton(Window, BOTTOM, 150, 0, 150, 0, 100, 50, "Submit")
+
+		ButtonA.DoClick = function()
+			local Content = Entry:GetValue()
+			if #Content == 0 or not isstring(Content) then
+				return
+			end
+			net.Start("Log4g_CLUpload_LoggerConfig_JSON")
+			local Data = util.Compress(Content)
+			local Len = #Data
+			net.WriteUInt(Len, 16)
+			net.WriteData(Data, Len)
+			net.SendToServer()
+			Window:Close()
+		end
+	end):SetIcon("icon16/cog_add.png")
+```
+SV
+```lua
+net.Receive("Log4g_CLUpload_LoggerConfig_JSON", function(_, ply)
+	if IdentChk(ply) then
+		local tbl = util.JSONToTable(util.Decompress(net.ReadData(net.ReadUInt(16))))
+		local contextname = tbl.loggercontext
+		CreateLoggerContext(contextname)
+		RegisterLoggerConfig(tbl)
+	end
+end)
 ```
