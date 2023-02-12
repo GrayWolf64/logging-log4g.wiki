@@ -140,3 +140,37 @@ net.Receive("Log4g_CLUpload_LoggerConfig_JSON", function(_, ply)
 	end
 end)
 ```
+
+* # Util
+```lua
+Log4g.Util.SQLQueryRow = function(tbl, name)
+    return sql.QueryRow("SELECT * FROM " .. tbl .. " WHERE Name = '" .. name .. "';")
+end
+
+Log4g.Util.SQLQueryValue = function(tbl, name)
+    return sql.QueryValue("SELECT Content FROM " .. tbl .. " WHERE Name = '" .. name .. "';")
+end
+
+Log4g.Util.SQLUpdateValue = function(tbl, name, str)
+    sql.Query("UPDATE " .. tbl .. " SET Content = " .. sql.SQLStr(str) .. " WHERE Name = '" .. name .. "';")
+end
+
+Log4g.Util.SQLInsert = function(tbl, name, str)
+    sql.Query("INSERT INTO " .. tbl .. " (Name, Content) VALUES('" .. name .. "', " .. sql.SQLStr(str) .. ")")
+end
+
+Log4g.Util.SQLDeleteRow = function(tbl, name)
+    sql.Query("DELETE FROM " .. tbl .. " WHERE Name = '" .. name .. "';")
+end
+
+--- Write simple compressed data.
+-- Must be used between net start and send.
+-- @param content The content to compress
+-- @param bits The number of bits for net.WriteUInt() to write the length of compressed binary data
+Log4g.Util.WriteDataSimple = function(content, bits)
+    local bindata = util.Compress(content)
+    local len = #bindata
+    net.WriteUInt(len, bits)
+    net.WriteData(bindata, len)
+end
+```
