@@ -21,3 +21,8 @@ It will generate a string which you can put into LoggerConfig JSON Wizard like t
 	"level": "ERROR"
 }
 ```
+
+* # ConsoleAppender
+```lua
+ConsoleAppender = ConsoleAppender:New("ConsoleAppender", include("log4g/core/layout/PatternLayout.lua"))
+```
