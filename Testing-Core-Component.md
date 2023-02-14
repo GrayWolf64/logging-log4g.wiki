@@ -24,5 +24,5 @@ It will generate a string which you can put into LoggerConfig JSON Wizard like t
 
 * # ConsoleAppender
 ```lua
-ConsoleAppender = ConsoleAppender:New("ConsoleAppender", include("log4g/core/layout/PatternLayout.lua"))
+ConsoleAppender = ConsoleAppender:New("ConsoleAppender", include("log4g/core/appender/ConsoleAppender.lua"))
 ```
