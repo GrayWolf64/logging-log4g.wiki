@@ -1,68 +1,3 @@
-* # LoggerConfig BuildDefault
-```lua
-local STARTING, STARTED = Log4g.Core.LifeCycle.State.STARTING, Log4g.Core.LifeCycle.State.STARTED
-
---- Start the default building procedure for the LoggerConfig.
--- It will first set the LoggerConfig's LifeCycle to STARTING.
--- Then a Logger based on the LoggerConfig will be registered.
--- At last the registered Logger's LoggerConfig's state will be set to STARTED, and the procedure has completed.
--- If the LoggerConfig is already started, it will simply return end.
--- `Log4g_PreLoggerConfigBuild` will be called first after the check.
--- `Log4g_PostLoggerConfigBuild` will be called after the build.
-function LoggerConfig:BuildDefault()
-    if IsStarted(self) then return end
-    hook.Run("Log4g_PreLoggerConfigBuild", self.name)
-    SetState(self, STARTING)
-    local logger = GetLogger(self)
-    AddLoggerLookupItem(self.name, self.loggercontext, self.file)
-
-    function logger.loggerconfig:BuildDefault()
-        return
-    end
-
-    self:Remove()
-    SetState(logger.loggerconfig, STARTED)
-    hook.Run("Log4g_PostLoggerConfigBuild")
-end
-
-local GetAllLoggers = Log4g.Core.Logger.GetAll
-local StartedLoggerConfigSaveFile = "log4g/server/saverestore_loggerconfig_started.json"
-
---- Save all the built LoggerConfigs' names and associated LoggerContexts' names into a JSON file.
--- @lfunction SaveBuiltLoggerConfig
-local function SaveBuiltLoggerConfig()
-    local Loggers = GetAllLoggers()
-    if table.IsEmpty(Loggers) then return end
-    local result = {}
-
-    for k, v in pairs(Loggers) do
-        table.insert(result, {
-            name = k,
-            loggercontext = v.loggercontext
-        })
-    end
-
-    file.Write(StartedLoggerConfigSaveFile, util.TableToJSON(result, true))
-end
-
---- Rebuild all the LoggerConfigs that were previously built.
--- First re-register them according to the JSON file then perform BuildDefault method.
--- @lfunction RebuildLoggerConfig
-local function RebuildLoggerConfig()
-    if not file.Exists(StartedLoggerConfigSaveFile, "DATA") then return end
-    local tbl = util.JSONToTable(file.Read(StartedLoggerConfigSaveFile, "DATA"))
-
-    for _, v in pairs(tbl) do
-        local save = "log4g/server/loggercontext/" .. v.loggercontext .. "/loggerconfig/" .. v.name .. ".json"
-        if not file.Exists(save, "DATA") then return end
-        RegisterLoggerConfig(util.JSONToTable(file.Read(save, "DATA")))
-        GetAllLoggerConfigs()[v.name]:BuildDefault()
-    end
-
-    file.Delete(StartedLoggerConfigSaveFile)
-end
-```
-
 * # File Related Funcs
 ```lua
 --- Recursively delete a folder's content and eventually delete the folder itself.
@@ -91,18 +26,6 @@ Log4g.Util.DeleteFolderRecursive = function(folder, path)
 
 	file.Delete(folder)
 end
-```
-
-* # LoggerConfig Based on Game events
-In `LoggerConfig:Initialize()`
-``` lua
-	self.eventname = tbl.eventname
-	self.uid = tbl.uid
-        self.loggercontext = tbl.loggercontext
-	self.level = tbl.level
-	self.appender = tbl.appender
-	self.layout = tbl.layout
-	self.logmsg = tbl.logmsg
 ```
 
 * # LoggerConfig JSON Wizard
