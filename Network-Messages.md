@@ -1,3 +1,0 @@
-| Internal Net Messages (Client GUI)         | Type       | Info                                                                                     |
-| ------------------------------------------ | ---------- | ---------------------------------------------------------------------------------------- |
-| "Log4g_CLUpload_LoggerConfig"              | Table      | Client uploads a loggerconfig to server                                               |
