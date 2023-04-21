@@ -1,1 +1,1 @@
-This project is my Lua practiser and I will create fewer Lua projects then before after finishing it.
+This project is my Lua practiser. I originally created it because the existing logging systems(addons) around the workshop or GitHub are only capable of logging pre-defineded events or hook messages. So I happened to learn about Log4j and wanted to implement a similar logging system so here it is. It might not be completed i short time but I will treat it like a hobby.
