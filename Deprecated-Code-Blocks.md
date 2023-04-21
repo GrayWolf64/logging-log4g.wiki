@@ -28,29 +28,6 @@ Log4g.Util.DeleteFolderRecursive = function(folder, path)
 end
 ```
 
-* # Util
-```lua
-Log4g.Util.SQLQueryRow = function(tbl, name)
-    return sql.QueryRow("SELECT * FROM " .. tbl .. " WHERE Name = '" .. name .. "';")
-end
-
-Log4g.Util.SQLQueryValue = function(tbl, name)
-    return sql.QueryValue("SELECT Content FROM " .. tbl .. " WHERE Name = '" .. name .. "';")
-end
-
-Log4g.Util.SQLUpdateValue = function(tbl, name, str)
-    sql.Query("UPDATE " .. tbl .. " SET Content = " .. sql.SQLStr(str) .. " WHERE Name = '" .. name .. "';")
-end
-
-Log4g.Util.SQLInsert = function(tbl, name, str)
-    sql.Query("INSERT INTO " .. tbl .. " (Name, Content) VALUES('" .. name .. "', " .. sql.SQLStr(str) .. ")")
-end
-
-Log4g.Util.SQLDeleteRow = function(tbl, name)
-    sql.Query("DELETE FROM " .. tbl .. " WHERE Name = '" .. name .. "';")
-end
-```
-
 ```lua
 --- Get a line's content text(s) at specific columns.
 -- @param num The number of the line
