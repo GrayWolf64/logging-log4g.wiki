@@ -1,4 +1,3 @@
-* # File Related Funcs
 ```lua
 --- Recursively delete a folder's content and eventually delete the folder itself.
 -- @param folder The folder to delete which doesn't end with "/"
