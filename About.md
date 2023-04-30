@@ -1,1 +1,3 @@
 This project is my Lua practiser. I originally created it because the existing logging systems(addons) around the workshop or GitHub are only capable of logging pre-defineded events or hook messages. So I happened to learn about Log4j and wanted to implement a similar logging system so here it is. It might not be completed i short time but I will treat it like a hobby.
+
+Although this logging system is designed for GMod, you can definitely make some modifications to make it run in pure Lua environments. I have made effort to only use functions and so on provided by Lua, e.g. not using C-like operators aliases provided by GLua.
